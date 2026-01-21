@@ -1,0 +1,14 @@
+# Traffic Detector Training Configuration
+
+# Dataset paths
+LIGHTS_PATH: './lights'
+SIGNS_PATH: './signs'
+MERGED_PATH: './merged_dataset'
+
+# Model settings
+MODEL_SIZE: 'yolo11s.pt'
+
+# Training parameters
+EPOCHS: 100
+IMG_SIZE: 1280
+BATCH_SIZE: 4
