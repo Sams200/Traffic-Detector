@@ -12,17 +12,17 @@ A YOLOv11-based application for detecting traffic lights and signs in images, vi
 
 ### Using pip
 ```bash
-git clone https://github.com/yourusername/traffic-detector.git
-cd traffic-detector
+git clone https://github.com/Sams200/Traffic-Detector.git
+cd Traffic-Detector
 pip install -r requirements.txt
 ```
 
 ### Using conda
 ```bash
-git clone https://github.com/yourusername/traffic-detector.git
-cd traffic-detector
+git clone https://github.com/Sams200/Traffic-Detector.git
+cd Traffic-Detector
 conda env create -f environment.yml
-conda activate traffic-detector
+conda activate Traffic-Detector
 ```
 
 ## Quick Start
@@ -65,6 +65,7 @@ python traffic_detector.py train --config config.yaml
 ```
 
 The application will automatically merge your datasets and begin training.
+If you run into memory limitations, try reducing `IMG_SIZE` or `BATCH_SIZE`
 
 ## Usage
 
@@ -108,9 +109,11 @@ Datasets should follow the standard YOLO format:
 dataset/
 ├── images/
 │   ├── train/
+│   ├── test/
 │   └── val/
 ├── labels/
 │   ├── train/
+│   ├── test/
 │   └── val/
 └── data.yaml
 ```
