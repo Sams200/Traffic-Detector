@@ -4,6 +4,7 @@ import numpy as np
 import cv2
 from ultralytics import YOLO
 import yaml
+from pathlib import Path
 
 class TrafficDetector:
     def __init__(
@@ -32,18 +33,33 @@ class TrafficDetector:
         save: bool = False,
         save_dir: str = 'results',
         show: bool = False,
-        verbose: bool = True
+        verbose: bool = True,
+        track: bool = False
     ) -> List[Dict]:
-        results = self.model(
-            source=source,
-            conf=self.confidence,
-            iou=self.iou_threshold,
-            device=self.device,
-            save=save,
-            project=save_dir if save else None,
-            show=False,
-            verbose=verbose
-        )
+        if track:
+            results = self.model.track(
+                source=source,
+                conf=self.confidence,
+                iou=self.iou_threshold,
+                device=self.device,
+                save=save,
+                project=save_dir if save else None,
+                show=False,
+                verbose=verbose,
+                persist=True,
+                tracker="bytetrack.yaml"
+            )
+        else:
+            results = self.model(
+                source=source,
+                conf=self.confidence,
+                iou=self.iou_threshold,
+                device=self.device,
+                save=save,
+                project=save_dir if save else None,
+                show=False,
+                verbose=verbose,
+            )
         all_detections = []
         
         for result in results:
@@ -80,7 +96,7 @@ class TrafficDetector:
         save: bool = False,
         save_dir: str = 'results'
     ):
-        results = self.model(
+        results = self.model.track(
             source=source,
             conf=self.confidence,
             iou=self.iou_threshold,
@@ -88,7 +104,9 @@ class TrafficDetector:
             stream=True,
             save=save,
             project=save_dir if save else None,
-            show=True
+            show=True,
+            persist=True,
+            tracker="bytetrack.yaml"
         )
 
     def get_class_names(self) -> Dict[int, str]:
@@ -119,12 +137,16 @@ def detectCommand(args):
         detector.stream(source=source, save=args.save, save_dir=args.save_dir)
     else:
         # Img, dir, or vid
+        # Check if source is a video
+        is_video = Path(source).suffix.lower() in ['.mp4', '.avi', '.mov', '.mkv', '.webm']
+
         results = detector.detect(
             source=source,
             save=args.save,
             save_dir=args.save_dir,
             show=args.show,
-            verbose=True
+            verbose=True,
+            track=is_video
         )
 
         print("\n" + "=" * 60)
