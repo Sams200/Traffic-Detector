@@ -170,7 +170,7 @@ def trainModel(args):
         print(f"Error parsing YAML file: {e}")
         raise
 
-    from train_traffic_detector import main as train_main
+    from lib.train_traffic_detector import main as train_main
     train_main(config)
 
 
