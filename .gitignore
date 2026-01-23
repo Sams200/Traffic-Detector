@@ -8,5 +8,5 @@ results
 runs
 signs
 output_annotated.jpg
-video1.mp4
+*.mp4
 yolo*
